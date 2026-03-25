@@ -2,7 +2,7 @@
 include("conexion.php");
 $con = conexion();
 
-$sql = "SELECT * FROM persona ORDER BY id ASC";
+$sql = "SELECT * FROM persona";
 $resultado = pg_query($con, $sql);
 ?>
 <!doctype html>
@@ -32,11 +32,13 @@ $resultado = pg_query($con, $sql);
     <div class="container">
       <div class="card">
         <div class="card-body">
+          <?php if (!$resultado) { ?>
+            <div class="alert alert-danger text-center">Error en la consulta: <?php echo htmlspecialchars(pg_last_error($con)); ?></div>
+          <?php } else { ?>
           <div class="table-responsive">
             <table class="table table-striped table-bordered">
               <thead class="thead-dark">
                 <tr>
-                  <th>ID</th>
                   <th>Nro Documento</th>
                   <th>Nombre</th>
                   <th>Apellidos</th>
@@ -47,7 +49,6 @@ $resultado = pg_query($con, $sql);
               <tbody>
                 <?php while ($fila = pg_fetch_assoc($resultado)) { ?>
                 <tr>
-                  <td><?php echo htmlspecialchars($fila["id"]); ?></td>
                   <td><?php echo htmlspecialchars($fila["doc"]); ?></td>
                   <td><?php echo htmlspecialchars($fila["nom"]); ?></td>
                   <td><?php echo htmlspecialchars($fila["ape"]); ?></td>
@@ -60,6 +61,7 @@ $resultado = pg_query($con, $sql);
           </div>
           <?php if (pg_num_rows($resultado) == 0) { ?>
             <div class="alert alert-info text-center">No hay registros en la base de datos.</div>
+          <?php } ?>
           <?php } ?>
         </div>
       </div>
