@@ -39,21 +39,20 @@ $resultado = pg_query($con, $sql);
             <table class="table table-striped table-bordered">
               <thead class="thead-dark">
                 <tr>
-                  <th>Nro Documento</th>
-                  <th>Nombre</th>
-                  <th>Apellidos</th>
-                  <th>Direccion</th>
-                  <th>Celular</th>
+                  <?php
+                  $numCampos = pg_num_fields($resultado);
+                  for ($i = 0; $i < $numCampos; $i++) {
+                      echo "<th>" . htmlspecialchars(pg_field_name($resultado, $i)) . "</th>";
+                  }
+                  ?>
                 </tr>
               </thead>
               <tbody>
-                <?php while ($fila = pg_fetch_assoc($resultado)) { ?>
+                <?php while ($fila = pg_fetch_row($resultado)) { ?>
                 <tr>
-                  <td><?php echo htmlspecialchars($fila["doc"]); ?></td>
-                  <td><?php echo htmlspecialchars($fila["nom"]); ?></td>
-                  <td><?php echo htmlspecialchars($fila["ape"]); ?></td>
-                  <td><?php echo htmlspecialchars($fila["dir"]); ?></td>
-                  <td><?php echo htmlspecialchars($fila["cel"]); ?></td>
+                  <?php for ($i = 0; $i < $numCampos; $i++) { ?>
+                    <td><?php echo htmlspecialchars($fila[$i] ?? ''); ?></td>
+                  <?php } ?>
                 </tr>
                 <?php } ?>
               </tbody>
